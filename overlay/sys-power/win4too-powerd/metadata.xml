@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="project">
+		<email>maintainers@win4too.local</email>
+		<name>Win4too Project</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">Forenzo/Win4too</remote-id>
+	</upstream>
+</pkgmetadata>

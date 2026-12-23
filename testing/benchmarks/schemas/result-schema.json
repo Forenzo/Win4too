@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Win4too Benchmark Result",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "verification_level",
+    "timestamp_utc",
+    "comparison_target",
+    "mode",
+    "environment",
+    "metrics"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "verification_level": {
+      "type": "string",
+      "enum": ["simulated", "compiled", "unverified_host", "hardware_verified"]
+    },
+    "timestamp_utc": { "type": "string" },
+    "comparison_target": {
+      "type": "string",
+      "enum": ["win4too-original", "cachyos-handheld", "bazzite", "win4too-optimized"]
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["idle", "workload", "boot", "suspend"]
+    },
+    "environment": {
+      "type": "object",
+      "required": ["tdp_target_w", "resolution", "refresh_hz", "brightness_pct", "workload_name"],
+      "properties": {
+        "dmi_product": { "type": "string" },
+        "kernel": { "type": "string" },
+        "tdp_target_w": { "type": "integer", "enum": [5, 8, 12, 15, 20, 28] },
+        "resolution": { "type": "string" },
+        "refresh_hz": { "type": "integer" },
+        "brightness_pct": { "type": "integer" },
+        "workload_name": { "type": "string" }
+      }
+    }
+  }
+}

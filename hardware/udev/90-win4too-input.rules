@@ -1,0 +1,14 @@
+# Win4too — Steam-independent input & gyroscope access rules for GPD Win 4
+#
+# Grants members of the `input` group access to IIO gyroscope sensors and
+# uinput so the PSP-inspired shell, InputPlumber, or pyWinControls can work
+# without Steam, Decky Loader, or running the shell as root.
+
+# IIO IMU / Gyroscope device access
+SUBSYSTEM=="iio", KERNEL=="iio:device*", GROUP="input", MODE="0660"
+
+# uinput for optional InputPlumber / virtual controller remapping
+KERNEL=="uinput", SUBSYSTEM=="misc", GROUP="input", MODE="0660", OPTIONS+="static_node=uinput"
+
+# GPD WinControls / controller HID configuration interface (verified VID 2f24)
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2f24", GROUP="input", MODE="0660"

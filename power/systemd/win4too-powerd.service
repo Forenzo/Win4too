@@ -1,0 +1,12 @@
+[Unit]
+Description=Win4too Standalone Handheld Power Management Daemon
+After=local-fs.target systemd-udevd.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/win4too-powerd --profiles /etc/win4too/profiles.json --socket /run/win4too-powerd.sock
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

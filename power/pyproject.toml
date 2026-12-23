@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "win4too-powerd"
+version = "0.1.0"
+description = "Standalone battery efficiency and power management daemon for Win4too (GPD Win 4)"
+requires-python = ">=3.11"
+license = {text = "GPL-3.0-only"}
+dependencies = []
+
+[project.scripts]
+win4too-powerd = "win4too_powerd.daemon:main"
+win4too-powerctl = "win4too_powerd.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["win4too_powerd*"]

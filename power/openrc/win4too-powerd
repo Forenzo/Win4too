@@ -1,0 +1,15 @@
+#!/sbin/openrc-run
+# Copyright 2026 Win4too Contributors
+# Distributed under the terms of the GNU General Public License v3
+
+name="win4too-powerd"
+description="Win4too standalone handheld power management daemon"
+command="/usr/bin/win4too-powerd"
+command_args="${WIN4TOO_POWERD_OPTS:---profiles /etc/win4too/profiles.json --socket /run/win4too-powerd.sock}"
+command_background=true
+pidfile="/run/${RC_SVCNAME}.pid"
+
+depend() {
+	need localmount
+	after bootmisc udev
+}

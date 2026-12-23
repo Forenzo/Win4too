@@ -1,0 +1,85 @@
+name: Experimental Win 4 Kernel Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      kernel_series:
+        description: "CachyOS kernel series (e.g. 6.18 or 7.3)"
+        required: true
+        default: "6.18"
+      kernel_version:
+        description: "Exact CachyOS kernel version (e.g. 6.18.69 or 7.3.10)"
+        required: true
+        default: "6.18.69"
+      tagrel:
+        description: "CachyOS release tag revision"
+        required: true
+        default: "1"
+      compiler:
+        description: "Compiler toolchain"
+        required: true
+        type: choice
+        options:
+          - clang
+          - gcc
+        default: clang
+      config_only:
+        description: "Stop after config merge and driver validation (fast check)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-experimental-kernel:
+    name: Build Experimental GPD Win 4 Kernel (${{ inputs.kernel_version || '6.18.69' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Checkout Win4too
+        uses: actions/checkout@v4
+
+      - name: Install kernel build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bc bison build-essential cpio curl dwarves flex git kmod \
+            libelf-dev libncurses-dev libssl-dev lld llvm clang \
+            pahole python3 rsync zstd
+
+      - name: Record compiler and runner environment
+        run: |
+          clang --version | head -n 1
+          ld.lld --version | head -n 1
+          gcc --version | head -n 1
+          nproc
+
+      - name: Fetch pinned upstream sources, validate drivers, and compile kernel
+        run: |
+          ARGS=(
+            --kernel-series "${{ inputs.kernel_series || '6.18' }}"
+            --kernel-version "${{ inputs.kernel_version || '6.18.69' }}"
+            --tagrel "${{ inputs.tagrel || '1' }}"
+            --compiler "${{ inputs.compiler || 'clang' }}"
+            --out-dir out/kernel
+          )
+          if [[ "${{ inputs.config_only }}" == "true" ]]; then
+            ARGS+=(--config-only)
+          fi
+          ./kernel/scripts/build-kernel.sh "${ARGS[@]}"
+
+      - name: Verify SHA-256 checksums and provenance metadata
+        if: inputs.config_only != true
+        run: |
+          cd out/kernel
+          sha256sum -c SHA256SUMS
+          cat build-metadata.json
+
+      - name: Publish experimental build artifacts (never auto-promoted to stable)
+        uses: actions/upload-artifact@v4
+        with:
+          name: win4too-experimental-kernel-${{ inputs.kernel_version || '6.18.69' }}-${{ inputs.compiler || 'clang' }}
+          path: out/kernel/
+          retention-days: 14

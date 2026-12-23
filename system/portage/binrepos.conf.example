@@ -1,0 +1,23 @@
+# Win4too — Example /etc/portage/binrepos.conf for In-Place System Upgrades
+#
+# Stable channel: Verified Gentoo packages and conventional recovery kernel.
+# Experimental channel: Opt-in Win4too CachyOS kernel & powerd binary packages
+#                       built by .github/workflows/binpkg-build.yml.
+#
+# Untested experimental kernels are NEVER auto-promoted to stable.
+
+[gentoobinhost]
+priority = 10
+sync-uri = https://distfiles.gentoo.org/releases/amd64/binpackages/23.0/x86-64/
+
+[win4too-stable]
+priority = 50
+# Replace with published Win4too stable binhost URL once hosted
+sync-uri = https://example.invalid/win4too/binpkgs/znver4/stable/
+verify-signature = yes
+
+# Uncomment only to opt into experimental Win4too kernel builds:
+# [win4too-experimental]
+# priority = 40
+# sync-uri = https://example.invalid/win4too/binpkgs/znver4/experimental/
+# verify-signature = yes

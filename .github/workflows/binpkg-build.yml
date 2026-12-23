@@ -1,0 +1,80 @@
+name: Experimental Gentoo Binary Packages (gpkg)
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_packages:
+        description: "Space-separated atoms to build as Portage gpkg binary packages"
+        required: true
+        default: "sys-kernel/win4too-kernel-config sys-power/win4too-powerd"
+
+permissions:
+  contents: read
+
+jobs:
+  build-gpkg:
+    name: Build Experimental Gentoo gpkg Binpkgs
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    container:
+      image: gentoo/stage3:amd64-openrc
+    steps:
+      - name: Checkout Win4too
+        uses: actions/checkout@v4
+
+      - name: Configure Portage overlays and Zen 4 gpkg settings
+        run: |
+          mkdir -p /etc/portage/repos.conf /etc/portage/package.use /etc/portage/package.accept_keywords /var/cache/binpkgs
+          cp system/portage/repos.conf/cachyos-kernels.conf /etc/portage/repos.conf/
+          cp system/portage/package.use/win4too-kernel /etc/portage/package.use/
+          cat > /etc/portage/repos.conf/win4too.conf <<EOF
+          [win4too]
+          location = ${GITHUB_WORKSPACE}/overlay
+          auto-sync = no
+          priority = 60
+          EOF
+          cat >> /etc/portage/make.conf <<'EOF'
+          COMMON_FLAGS="-march=znver4 -O2 -pipe"
+          CFLAGS="${COMMON_FLAGS}"
+          CXXFLAGS="${COMMON_FLAGS}"
+          FEATURES="${FEATURES} buildpkg"
+          BINPKG_FORMAT="gpkg"
+          EOF
+          echo "sys-kernel/win4too-kernel-config ~amd64" > /etc/portage/package.accept_keywords/win4too
+          echo "sys-power/win4too-powerd **" >> /etc/portage/package.accept_keywords/win4too
+
+      - name: Sync Gentoo tree and pinned CachyOS-kernels overlay
+        run: |
+          emerge-webrsync
+          PIN_SHA="$(python3 -c 'import json; print(json.load(open("upstream/pins.json"))["dependencies"]["cachyos-kernels-overlay"]["commit"])')"
+          git clone --depth=1 https://github.com/Szowisz/CachyOS-kernels.git /var/db/repos/CachyOS-kernels
+          git -C /var/db/repos/CachyOS-kernels fetch --depth=1 origin "${PIN_SHA}" || true
+          git -C /var/db/repos/CachyOS-kernels checkout --detach "${PIN_SHA}" || true
+
+      - name: Build Portage gpkg binary packages
+        run: |
+          emerge --buildpkgonly --oneshot ${{ inputs.build_packages || 'sys-kernel/win4too-kernel-config sys-power/win4too-powerd' }}
+          emaint binhost --fix
+
+      - name: Package experimental binhost snapshot with SHA-256 sums
+        run: |
+          mkdir -p out/binpkgs
+          cp -a /var/cache/binpkgs/* out/binpkgs/
+          (cd out/binpkgs && find . -type f -name '*.gpkg.tar' -print0 | xargs -0 -r sha256sum > SHA256SUMS)
+          cat > out/binpkgs/binpkg-metadata.json <<EOF
+          {
+            "channel": "experimental",
+            "auto_promote_to_stable": false,
+            "format": "gpkg",
+            "target_arch": "amd64-znver4",
+            "packages": "${{ inputs.build_packages || 'sys-kernel/win4too-kernel-config sys-power/win4too-powerd' }}",
+            "built_at_utc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          }
+          EOF
+
+      - name: Upload experimental Gentoo binpkg artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: win4too-experimental-gpkg
+          path: out/binpkgs/
+          retention-days: 14

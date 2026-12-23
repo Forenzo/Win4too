@@ -1,0 +1,12 @@
+# Win4too — GPD Win 4 Suspend & Resume udev rules
+#
+# Reference: aarron-lee/gpd-win-tricks (MIT)
+# The GPD Win 4 fingerprint sensor (FocalTech FT9201, USB VID 2808) has no
+# reliable mainline Linux driver and is known to cause spurious wakeups or
+# failed s0ix suspend on 6800U/7640U/7840U/8840U Win 4 units.
+#
+# Safe, reversible rule: disables USB wakeup and authorizes runtime suspend
+# for the fingerprint reader only. Remove this file to revert immediately.
+
+ACTION=="add|change", SUBSYSTEM=="usb", ATTR{idVendor}=="2808", TEST=="power/wakeup", ATTR{power/wakeup}="disabled"
+ACTION=="add|change", SUBSYSTEM=="usb", ATTR{idVendor}=="2808", TEST=="power/control", ATTR{power/control}="auto"

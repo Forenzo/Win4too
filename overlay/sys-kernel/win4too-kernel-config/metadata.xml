@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="project">
+		<email>maintainers@win4too.local</email>
+		<name>Win4too Project</name>
+	</maintainer>
+	<use>
+		<flag name="cachyos">Install the experimental GPD Win 4 (7640U) CachyOS kernel config fragment</flag>
+		<flag name="recovery">Install the conservative GPD Win 4 recovery kernel config fragment</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">Forenzo/Win4too</remote-id>
+	</upstream>
+</pkgmetadata>

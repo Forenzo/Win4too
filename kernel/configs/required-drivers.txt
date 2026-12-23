@@ -1,0 +1,46 @@
+# Required kernel Kconfig symbols for GPD Win 4 (Ryzen 5 7640U / Radeon 760M)
+# Format: SYMBOL=y|m|any  (where "any" accepts either y or m)
+# Validated by kernel/scripts/validate-config.py in CI and local builds.
+
+# CPU / Power / Platform
+CONFIG_X86_AMD_PSTATE=y
+CONFIG_AMD_PMC=any
+CONFIG_ACPI_BATTERY=y
+CONFIG_ACPI_AC=y
+CONFIG_SENSORS_K10TEMP=any
+
+# Scheduler / Gaming / Memory
+CONFIG_SCHED_CLASS_EXT=y
+CONFIG_NTSYNC=any
+CONFIG_ZRAM=any
+CONFIG_LRU_GEN=y
+
+# Graphics / Display
+CONFIG_DRM_AMDGPU=any
+CONFIG_DRM_AMD_DC=y
+CONFIG_DRM_AMD_DC_FP=y
+CONFIG_DRM_PANEL_ORIENTATION_QUIRKS=y
+CONFIG_BACKLIGHT_CLASS_DEVICE=y
+
+# Input / Gamepad / Gyro
+CONFIG_INPUT_EVDEV=y
+CONFIG_HID_GENERIC=y
+CONFIG_HIDRAW=y
+CONFIG_JOYSTICK_XPAD=any
+CONFIG_IIO=any
+
+# Audio
+CONFIG_SND_HDA_INTEL=any
+CONFIG_SND_HDA_CODEC_REALTEK=any
+CONFIG_SND_SOC_AMD_PS=any
+
+# Wireless (AX210)
+CONFIG_IWLWIFI=any
+CONFIG_IWLMVM=any
+CONFIG_BT_INTEL=any
+
+# Storage & Boot
+CONFIG_BLK_DEV_NVME=y
+CONFIG_NVME_CORE=y
+CONFIG_EXT4_FS=y
+CONFIG_VFAT_FS=y

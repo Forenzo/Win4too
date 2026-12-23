@@ -1,0 +1,14 @@
+# Win4too — Portage package.use for GPD Win 4 (Ryzen 5 7640U) kernels
+#
+# Experimental CachyOS-derived kernel:
+#   - mzen4: Zen 4 (znver4) instruction scheduling
+#   - clang + llvm-lto-thin: ThinLTO without Full-LTO memory/build-time penalties
+#   - bore: BORE interactive scheduler (sched_ext also enabled via config fragment)
+#   - hz_ticks_300 + tickrate_idle: battery-friendly timer rate vs desktop 1000 Hz
+#   - preempt_full: responsive handheld frame pacing
+#   - hugepage_madvise: avoids THP bloat on 16 GB shared RAM/VRAM
+#   - -o3 -per-gov: avoid unnecessary power draw from aggressive O3/performance defaults
+sys-kernel/cachyos-kernel mzen4 clang llvm-lto-thin bore hz_ticks_300 tickrate_idle preempt_full hugepage_madvise -o3 -per-gov
+
+# Win4too kernel config fragments (both experimental and recovery preserved)
+sys-kernel/win4too-kernel-config cachyos recovery

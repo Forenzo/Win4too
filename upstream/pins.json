@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "pinned_at": "2026-12-23",
+  "policy": "All upstream projects are consumed as version-pinned external dependencies rather than forked into Win4too. Updates require an explicit pin bump and validation.",
+  "dependencies": {
+    "cachyos-kernels-overlay": {
+      "repository": "https://github.com/Szowisz/CachyOS-kernels.git",
+      "branch": "main",
+      "commit": "110fde8b32a650204a618738e99b3f5c86a3d1ef",
+      "license": "GPL-3.0",
+      "role": "Gentoo Portage overlay providing sys-kernel/cachyos-kernel and sys-kernel/cachyos-sources",
+      "recommended_ebuilds": {
+        "experimental_lts": "sys-kernel/cachyos-kernel-6.18.69",
+        "experimental_current": "sys-kernel/cachyos-kernel-7.3.10"
+      }
+    },
+    "cachyos-linux": {
+      "repository": "https://github.com/CachyOS/linux.git",
+      "branch": "7.0/cachy",
+      "commit": "dc395da41904ffad1e69ae477d6d7a238ee89a65",
+      "license": "GPL-2.0-only",
+      "role": "Upstream CachyOS Linux kernel source tree (pre-patched release tarballs consumed by kernel build workflows)"
+    },
+    "cachyos-linux-cachyos": {
+      "repository": "https://github.com/CachyOS/linux-cachyos.git",
+      "branch": "master",
+      "commit": "22b77e2059d460eaeb9759f32b612a5ba2efc8cd",
+      "license": "GPL-2.0-only",
+      "role": "Upstream CachyOS kernel PKGBUILDs and handheld/deckify reference configs"
+    },
+    "cachyos-kernel-patches": {
+      "repository": "https://github.com/CachyOS/kernel-patches.git",
+      "branch": "master",
+      "commit": "54512f714f1a14813933fa7d3974fa47d09783ca",
+      "license": "GPL-2.0-only",
+      "role": "Upstream CachyOS kernel patchsets (BORE, base CachyOS patches, scheduler/MM/handheld fixes)"
+    },
+    "sched-ext-scx": {
+      "repository": "https://github.com/sched-ext/scx.git",
+      "branch": "main",
+      "commit": "7a7df9fe3a4a2662eb4ba2911a6914bf78ec2d24",
+      "license": "GPL-2.0-only",
+      "role": "BPF sched_ext userspace schedulers (scx_lavd, scx_bpfland, scx_rusty) for workload-aware power/latency tuning"
+    },
+    "ryzenadj": {
+      "repository": "https://github.com/FlyGoat/RyzenAdj.git",
+      "branch": "master",
+      "commit": "44438e1ba2bd5882b7ce68b6d2cfae9599fcf2b8",
+      "license": "LGPL-3.0",
+      "role": "Optional SMU TDP/PPT tuning backend for AMD Ryzen 7640U when sysfs platform_profile/hwmon limits are insufficient"
+    },
+    "hhd": {
+      "repository": "https://github.com/hhd-dev/hhd.git",
+      "branch": "master",
+      "commit": "960ebb2ee45d36bc27aea3cee653fae01ebadbf1",
+      "license": "GPL-3.0",
+      "role": "Evaluated reference for handheld input/gyro/TDP management (optional; not a mandatory dependency)"
+    },
+    "inputplumber": {
+      "repository": "https://github.com/ShadowBlip/InputPlumber.git",
+      "branch": "main",
+      "commit": "1b56e81b22df93d3b43959cf782389355f43002e",
+      "license": "GPL-3.0",
+      "role": "Evaluated Steam-independent input routing and remapping daemon for controller/gyro/rear buttons"
+    },
+    "gpd-win-tricks": {
+      "repository": "https://github.com/aarron-lee/gpd-win-tricks.git",
+      "branch": "main",
+      "commit": "d8bb04bef1431756340807c3d2e40c9259b75ec0",
+      "license": "MIT",
+      "role": "Community reference for GPD Win 4 suspend/resume, fingerprint sensor disabling, and gyro workarounds"
+    },
+    "pywincontrols": {
+      "repository": "https://github.com/pelrun/pyWinControls.git",
+      "branch": "main",
+      "commit": "51ad6810fea977f9d5188f8d1f508cdba4dca320",
+      "license": "GPL-3.0",
+      "role": "Evaluated CLI tool for programming GPD Win 4 rear L4/R4 macro buttons via USB HID"
+    },
+    "powercontrol": {
+      "repository": "https://github.com/mengmeet/PowerControl.git",
+      "branch": "main",
+      "commit": "07996423291e2a3083f6bdf85c13440a8222b662",
+      "license": "GPL-3.0",
+      "role": "Evaluated Decky TDP/fan plugin (not adopted directly because Win4too avoids mandatory Steam/Decky dependencies)"
+    }
+  }
+}

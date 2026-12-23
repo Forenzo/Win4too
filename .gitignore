@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+dist/
+build/
+
+# Kernel & Portage build outputs
+.work/
+out/
+artifacts/
+upstream/cache/
+*.tar.gz
+*.tar.xz
+*.tar.zst
+*.gpkg.tar
+*.sha256
+
+# Benchmark runtime outputs (keep schemas & scripts)
+testing/benchmarks/results/
+
+# Editor / OS
+.DS_Store
+*.swp
+*~

@@ -1,0 +1,49 @@
+name: CI Validate Foundation
+
+on:
+  push:
+    branches: ["develop/**", "main"]
+  pull_request:
+    branches: ["main", "develop/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate shell script syntax
+        run: |
+          bash -n upstream/fetch-upstream.sh
+          bash -n kernel/scripts/build-kernel.sh
+          bash -n hardware/scripts/hw-probe.sh
+          bash -n system/upgrade/win4too-upgrade.sh
+
+      - name: Validate kernel config fragments against required Win 4 drivers
+        run: |
+          python3 kernel/scripts/validate-config.py \
+            --config kernel/configs/win4-7640u-cachyos.config \
+            --required kernel/configs/required-drivers.txt
+
+      - name: Run unit test suite
+        run: |
+          python3 -m unittest discover -s testing/unit -v
+
+      - name: Smoke-test win4too-powerd CLI in dry-run mode
+        run: |
+          PYTHONPATH=power python3 -m win4too_powerd.cli --dry-run list-profiles
+          PYTHONPATH=power python3 -m win4too_powerd.cli --dry-run set-profile portable
+
+      - name: Smoke-test benchmark harness in dry-run mode
+        run: |
+          python3 testing/benchmarks/win4-bench.py --mode idle --duration 1 --dry-run --output /tmp/bench-smoke.json
+          cat /tmp/bench-smoke.json
